@@ -33,6 +33,21 @@ It assumes the same environment as Volume 1 (Proxmox, VM 220 security-core, LXC 
 build(45,69,'Volume 3','''This book collects Volume 3 (Parts 45–69) of the "AI Autonomous Cyber Defense System Build Manual" in a single omnibus edition. Centered on the AI Defense Manager (VM 230), it builds the mechanisms for running LLM analysis safely: narrowing the input passed to the LLM with an allowlist, masking the LLM's output and keeping approval decisions on the server side, integration with the Relay, and token authentication for the API. It then checks error responses and logs, builds tamper detection for logs with FSS (Forward Secure Sealing) and checks it on another host, and repairs Wazuh's local rules.
 
 It assumes the same environment as Volumes 1 and 2 (Proxmox, VM 220 security-core, VM 230 ai-defense-manager, VM 101 ollama-gpu, LXC 109 PostgreSQL and so on).''','en/omnibus_ko.md')
-build(70,129,'Volume 4','''This book collects Volume 4 (Parts 70–129) of the "AI Autonomous Cyber Defense System Build Manual" in a single omnibus edition. On top of the AI Defense Manager prepared through Volume 3, it builds AI defense agents (log analysis, threat analysis, event correlation, orchestration, defense decisions, security reports). The agents only read and analyze; they do not execute defensive actions. It also builds approval and execution management for defensive actions, recovers a stopped Wazuh Manager, adds monitoring of dependent services with failure and recovery email notifications and daily DB backups, and checks new code in a shadow environment separated from production. In the shadow environment it goes on to run analysis through a real LLM, build a mock execution adapter with execution verification records, authorize the APIs by principal IDs carried in tokens, build the execution API and a dry-run service and API, review everything before production, fix transaction handling and the notification worker, and port the production-only tests to the shadow environment.
+build(70,149,'Volume 4','''This book collects Volume 4 (Parts 70–149) of the "AI Autonomous Cyber Defense System Build Manual" in a single omnibus edition. On top of the AI Defense Manager prepared through Volume 3, it builds AI defense agents (log analysis, threat analysis, event correlation, orchestration, defense decisions, security reports). The agents only read and analyze; they do not execute defensive actions. It also builds approval and execution management for defensive actions, recovers a stopped Wazuh Manager, adds monitoring of dependent services with failure and recovery email notifications and daily DB backups, and checks new code in a shadow environment separated from production. In the shadow environment it goes on to run analysis through a real LLM, build a mock execution adapter with execution verification records, authorize the APIs by principal IDs carried in tokens, build the execution API and a dry-run service and API, review everything before production, fix transaction handling and the notification worker, port the production-only tests to the shadow environment, and, as the review before production, enforce HTTPS for the Wazuh relay, add DB migration tests, and record principal IDs in the audit logs, put the verified source into production, migrate the production DB and restart the service, test on the production API, and confirm with real Wazuh alerts, through to the completion of the system. At the end of the book, an appendix contains the basic design document, detailed design document and parameter sheet as of completion.
 
 It assumes the same environment as Volumes 1 to 3 (Proxmox, VM 220 security-core, VM 230 ai-defense-manager, VM 101 ollama-gpu, LXC 109 PostgreSQL and so on).''','en/omnibus_zoku.md')
+
+# --- appendix appended to the Volume 4 omnibus ---
+def add_appendix(src,out,title):
+    s=open(src,encoding='utf-8').read()
+    body=re.match(r'^---\n.*?\n---\n(.*)$',s,re.S).group(1)
+    body=re.sub(r'^# (はじめに|Introduction)\n.*?(?=^# )','',body,count=1,flags=re.S|re.M)
+    o=[];incode=False
+    for l in body.split('\n'):
+        if l.startswith('```'): incode=not incode
+        if not incode:
+            m=re.match(r'^(#{1,6}) (.*)$',l)
+            if m: l='#'*min(len(m.group(1))+1,3)+' '+m.group(2)
+        o.append(l)
+    open(out,'a',encoding='utf-8').write('\n# '+title+'\n'+'\n'.join(o).strip('\n')+'\n')
+add_appendix('en/appendix.md','en/omnibus_zoku.md','Appendix: AI Defense Manager Design Documents and Parameter Sheet')
