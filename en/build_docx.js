@@ -1,9 +1,10 @@
+// Autolinks: <https://...> and bare URLs become hyperlinks (added 2026-12-06)
 // Usage: node build_docx.js input.md output.docx [a4|kdp]
 const fs = require('fs');
 const {
   Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell,
   WidthType, ShadingType, BorderStyle, AlignmentType, Footer, PageNumber,
-  LevelFormat, PageBreak, TabStopType, LeaderType,
+  LevelFormat, PageBreak, TabStopType, LeaderType, ExternalHyperlink,
 } = require('docx');
 
 const [, , inPath, outPath, mode = 'a4'] = process.argv;
@@ -33,10 +34,11 @@ const BODY = EN ? { ascii: 'Cambria', hAnsi: 'Cambria', eastAsia: 'Yu Mincho' } 
 function runs(text, base = {}) {
   // inline **bold** and `code`
   const out = [];
-  const re = /(\*\*([^*]+)\*\*|`([^`]+)`)/g;
+  const re = /(\*\*([^*]+)\*\*|`([^`]+)`|<(https?:\/\/[^>\s]+)>|(https?:\/\/[^\s<>）)]+))/g;
   let last = 0, m;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(new TextRun({ text: text.slice(last, m.index), ...base }));
+    if (m[4] !== undefined || m[5] !== undefined) { const u = m[4] || m[5]; out.push(new ExternalHyperlink({ link: u, children: [new TextRun({ text: u, style: 'Hyperlink', color: '0563C1', underline: {}, ...base })] })); last = re.lastIndex; continue; }
     if (m[2] !== undefined) out.push(new TextRun({ text: m[2], bold: true, ...base }));
     else out.push(new TextRun({ text: m[3], font: { ascii: MONO, hAnsi: MONO, eastAsia: MONO_EA }, size: (base.size || SZ.body) - 2, shading: { type: ShadingType.CLEAR, fill: 'EFEFEF', color: 'auto' } }));
     last = re.lastIndex;
