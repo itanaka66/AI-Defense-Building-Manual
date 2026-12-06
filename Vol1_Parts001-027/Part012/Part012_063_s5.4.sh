@@ -1,0 +1,1 @@
+curl -k -sS --max-time 10 https://127.0.0.1:55000/openapi.json | python3 -c 'import json,sys; d=json.load(sys.stdin); p=d.get("paths",{}).get("/events",{}); print(json.dumps(p.get("post",{}),ensure_ascii=False,indent=2))'

@@ -1,0 +1,1 @@
+stat -c '%A %a %U:%G %n' /etc/ai-defense-relay /etc/ai-defense-relay/ca.crt /etc/ai-defense-relay/ca.key /etc/ai-defense-relay/server.crt /etc/ai-defense-relay/server.key /etc/ai-defense-relay/api.token /root/ai-defense-reader.password

@@ -1,0 +1,9 @@
+echo "===== ALL RECORDED FSS VERIFICATION RESULTS ====="
+
+journalctl -u ai-defense-fss-verify.service \
+  --no-pager -o cat |
+  grep -E '^(FSS_VERIFICATION_START=|FILE=|TAG_OBJECTS=|RESULT=VERIFY_PASS|RESULT=VERIFY_FAIL|VERIFY_PASS_COUNT=|VERIFY_FAIL_COUNT=|FSS_VERIFICATION_STATUS=)' |
+  tail -240
+
+echo
+echo "===== FSS LOG EXTRACTION COMPLETE ====="

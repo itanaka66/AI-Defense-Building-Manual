@@ -1,0 +1,14 @@
+cd /opt/ai-defense-manager
+
+echo "===== DATABASE INITIALIZATION ====="
+grep -R -n -E 'def initialize_database|def initialize_api_token_store|CREATE TABLE|DROP TABLE|ALTER TABLE|INSERT OR IGNORE|CREATE INDEX' \
+  app | head -160
+
+echo
+echo "===== INITIALIZATION IMPLEMENTATIONS ====="
+grep -R -l -E 'def initialize_database|def initialize_api_token_store' app \
+  | while read -r file; do
+      echo
+      echo "--- $file ---"
+      grep -n -A100 -B10 -E 'def initialize_database|def initialize_api_token_store' "$file"
+    done

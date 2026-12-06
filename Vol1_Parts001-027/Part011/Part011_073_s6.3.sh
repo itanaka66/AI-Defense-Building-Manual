@@ -1,0 +1,1 @@
+runuser -u ai-defense -- /opt/ai-defense-manager/venv/bin/python -B -c "from pathlib import Path; p=Path('/opt/ai-defense-manager/app/schemas/analysis_proposal.py'); compile(p.read_text(), str(p), 'exec'); print('PROPOSAL_SYNTAX_OK')"

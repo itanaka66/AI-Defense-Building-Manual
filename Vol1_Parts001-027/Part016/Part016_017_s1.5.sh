@@ -1,0 +1,1 @@
+/opt/ai-defense-manager/venv/bin/python -c 'import fastapi,httpx,pydantic,pydantic_settings; print("FastAPI",fastapi.__version__); print("httpx",httpx.__version__); print("Pydantic",pydantic.__version__); print("DEPENDENCIES_OK")'

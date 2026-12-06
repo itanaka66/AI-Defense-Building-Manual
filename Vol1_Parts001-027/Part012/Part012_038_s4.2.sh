@@ -1,0 +1,1 @@
+runuser -u ai-defense -- /opt/ai-defense-manager/venv/bin/python -B -c 'import sys; sys.path.insert(0,"/opt/ai-defense-manager"); from app.main import app; print("APP_IMPORT_OK"); print("ROUTES:", [(r.path, sorted(r.methods or [])) for r in app.routes if hasattr(r,"methods")])'

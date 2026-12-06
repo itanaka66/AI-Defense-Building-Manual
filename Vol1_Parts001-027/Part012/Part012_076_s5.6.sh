@@ -1,0 +1,1 @@
+python3 -c 'import yaml; p="/etc/wazuh-indexer/opensearch-security/roles.yml"; d=yaml.safe_load(open(p)); [(print("\n### "+k),print(yaml.safe_dump(d.get(k),sort_keys=False,allow_unicode=True))) for k in ("manage_wazuh_index","security_analytics_read_access")]'

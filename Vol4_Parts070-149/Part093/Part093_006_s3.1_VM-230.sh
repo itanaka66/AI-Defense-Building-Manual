@@ -1,0 +1,20 @@
+echo "===== SERVICE STATUS ====="
+systemctl status ai-defense-db-backup.service --no-pager -l
+
+echo
+echo "===== SERVICE JOURNAL ====="
+journalctl -u ai-defense-db-backup.service -n 50 --no-pager
+
+echo
+echo "===== SCRIPT METADATA ====="
+stat -c '%A %a %U:%G %n' /usr/local/sbin/ai-defense-db-backup
+head -8 /usr/local/sbin/ai-defense-db-backup
+
+echo
+echo "===== BACKUP DIRECTORY PERMISSIONS ====="
+namei -l /var/backups/ai-defense-manager/daily
+
+echo
+echo "===== TIMER STATE ====="
+systemctl is-enabled ai-defense-db-backup.timer 2>&1 || true
+systemctl is-active ai-defense-db-backup.timer 2>&1 || true

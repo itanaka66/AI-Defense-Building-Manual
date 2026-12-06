@@ -1,0 +1,43 @@
+echo "===== VM230: API RESPONSE BOUNDARY STATIC AUDIT ====="
+
+cd /opt/ai-defense-manager
+
+echo
+echo "--- Analysis API routes ---"
+for f in app/api/analysis.py app/api/wazuh.py; do
+    if [ -f "$f" ]; then
+        echo
+        echo "### $f"
+        nl -ba "$f" | sed -n '1,300p'
+    fi
+done
+
+echo
+echo "--- Response and request schemas ---"
+for f in \
+    app/schemas/analysis.py \
+    app/schemas/analysis_proposal.py \
+    app/schemas/security_event.py \
+    app/schemas/wazuh.py
+do
+    if [ -f "$f" ]; then
+        echo
+        echo "### $f"
+        nl -ba "$f" | sed -n '1,260p'
+    fi
+done
+
+echo
+echo "--- Router registration and exception handling ---"
+grep -RInE \
+    'include_router|exception_handler|HTTPException|response_model|return proposal|return .*analysis|save_analysis' \
+    app/main.py app/api app/core \
+    --include='*.py' 2>/dev/null | head -240
+
+echo
+echo "--- API response boundary audit complete ---"
+echo "FILES_MODIFIED=NO"
+echo "DATABASE_ACCESSED=NO"
+echo "OLLAMA_ACCESSED=NO"
+echo "LIVE_WAZUH_ACCESSED=NO"
+echo "SERVICE_RESTARTED=NO"

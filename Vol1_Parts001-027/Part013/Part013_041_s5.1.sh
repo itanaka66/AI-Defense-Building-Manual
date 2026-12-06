@@ -1,0 +1,1 @@
+python3 -c 'from pathlib import Path; s=Path("/root/ai-defense-reader.hash.transcript").read_text(errors="replace"); [(print(f"LINE {i}: length={len(x)}, bcrypt_hash={x.strip().startswith(("$2a$","$2b$","$2y$"))}")) for i,x in enumerate(s.splitlines(),1)]'

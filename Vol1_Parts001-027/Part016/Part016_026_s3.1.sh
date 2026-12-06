@@ -1,0 +1,1 @@
+cd /opt/ai-defense-manager && ./venv/bin/python -m py_compile app/core/config.py app/services/wazuh_relay.py app/api/wazuh.py && ./venv/bin/python -c 'from app.api.wazuh import router; print("ROUTES:", [(r.path, sorted(r.methods)) for r in router.routes]); print("WAZUH_API_IMPORT_OK")'

@@ -1,0 +1,7 @@
+  - job_name: "grafana-node"
+    static_configs:
+      - targets:
+          - 192.168.0.199:9100
+        labels:
+          host: "grafana"
+          role: "visualization"

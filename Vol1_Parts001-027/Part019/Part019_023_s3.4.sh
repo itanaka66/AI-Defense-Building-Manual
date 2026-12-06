@@ -1,0 +1,1 @@
+cd /opt/ai-defense-manager && cp -a app/services/wazuh_relay.py /root/wazuh-relay-backup-20261121.py && cp -a app/services/ai_analysis.py /root/ai-analysis-backup-privacy-20261121.py && sha256sum app/services/wazuh_relay.py /root/wazuh-relay-backup-20261121.py app/services/ai_analysis.py /root/ai-analysis-backup-privacy-20261121.py

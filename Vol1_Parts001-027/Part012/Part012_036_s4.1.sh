@@ -1,0 +1,1 @@
+runuser -u ai-defense -- /opt/ai-defense-manager/venv/bin/python -B -c 'import ast; p="/opt/ai-defense-manager/app/api/analysis.py"; ast.parse(open(p, encoding="utf-8").read()); print("API_SYNTAX_OK")'

@@ -1,0 +1,4 @@
+<rule id="100100" level="0">
+  <decoded_as>json</decoded_as>
+  <description>PostgreSQL sanitized JSON event base rule</description>
+</rule>

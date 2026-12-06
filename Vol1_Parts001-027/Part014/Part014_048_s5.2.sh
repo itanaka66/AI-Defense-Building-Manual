@@ -1,0 +1,1 @@
+runuser -u ai-defense-relay -- /opt/ai-defense-relay/venv/bin/python -c 'import ast, pathlib, ssl, urllib.request, http.server; p=pathlib.Path("/opt/ai-defense-relay/relay.py"); ast.parse(p.read_text()); print("RELAY_READ_OK"); print("STANDARD_LIBRARIES_OK")'

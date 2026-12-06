@@ -1,0 +1,1 @@
+runuser -u ai-defense -- /opt/ai-defense-manager/venv/bin/python -B -c 'import sys; sys.path.insert(0,"/opt/ai-defense-manager"); from app.services.ai_analysis import analyze_events, MODEL_NAME; print("IMPORT_OK", MODEL_NAME)'

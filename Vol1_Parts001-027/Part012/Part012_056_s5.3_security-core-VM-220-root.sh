@@ -1,0 +1,1 @@
+python3 -c 'import sqlite3; c=sqlite3.connect("file:/var/ossec/api/configuration/security/rbac.db?mode=ro",uri=True); print("\n".join(r[0] for r in c.execute("SELECT name FROM roles ORDER BY name"))); c.close()'

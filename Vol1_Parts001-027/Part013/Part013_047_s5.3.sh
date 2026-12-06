@@ -1,0 +1,1 @@
+python3 -c 'import yaml; p="/root/ai_defense_merged_internalusers.yml"; d=yaml.safe_load(open(p)); u=d["ai-defense-reader"]; print("USER_PRESENT:", "ai-defense-reader" in d); print("FIELDS:", sorted(u.keys())); print("DESCRIPTION:", u.get("description")); print("HASH_PRESENT:", bool(u.get("hash")))'

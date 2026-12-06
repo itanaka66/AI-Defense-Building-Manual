@@ -1,0 +1,1 @@
+$src="$env:USERPROFILE\.ssh\rsa_private_derived_ssh2.pub"; $dst="$env:USERPROFILE\.ssh\rsa_private_derived.pub"; if (Test-Path $src) { $key=ssh-keygen -i -m RFC4716 -f $src; if ($LASTEXITCODE -eq 0) { [System.IO.File]::WriteAllText($dst,$key+[Environment]::NewLine,[System.Text.Encoding]::ASCII); ssh-keygen -lf $dst } } else { Write-Host "公開鍵ファイルが見つかりません: $src" }

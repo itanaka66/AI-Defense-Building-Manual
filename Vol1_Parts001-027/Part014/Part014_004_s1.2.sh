@@ -1,0 +1,1 @@
+openssl req -x509 -newkey rsa:3072 -sha256 -days 3650 -nodes -keyout /etc/ai-defense-relay/ca.key -out /etc/ai-defense-relay/ca.crt -subj "/CN=AI-Defense-Relay-Internal-CA" -addext "basicConstraints=critical,CA:TRUE" -addext "keyUsage=critical,keyCertSign,cRLSign" && chmod 600 /etc/ai-defense-relay/ca.key && chmod 644 /etc/ai-defense-relay/ca.crt

@@ -1,0 +1,7 @@
+  - job_name: "security-core"
+    static_configs:
+      - targets:
+          - 192.168.0.220:9100
+        labels:
+          host: "security-core"
+          role: "security"

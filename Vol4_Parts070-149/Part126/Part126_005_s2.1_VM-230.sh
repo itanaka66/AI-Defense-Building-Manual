@@ -1,0 +1,83 @@
+# Run on: ai-defense-manager VM
+# Run as: root
+# Purpose: add a test that everything is rolled back when a DB update fails partway through claim
+# Changes: only 1 shadow test file; production unchanged
+
+cd /var/tmp/ai-defense-manager-shadow || exit 1
+
+python3 - <<'PY'
+from pathlib import Path
+import shutil
+
+path = Path("tests/test_notification_outbox.py")
+source = path.read_text()
+
+needle = '''    def test_claim_reclaims_expired_lease_with_new_token(self):
+'''
+
+addition = '''    def test_claim_rolls_back_all_updates_when_one_update_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            db_path = Path(directory) / "outbox.db"
+            now = "2026-11-29T12:00:00+00:00"
+            self._create_event(db_path, attempts=0)
+            self._create_event(db_path, attempts=1)
+
+            conn = sqlite3.connect(str(db_path))
+            try:
+                conn.execute(
+                    """
+                    CREATE TRIGGER fail_second_claim
+                    BEFORE UPDATE ON notification_outbox
+                    WHEN OLD.id = 2
+                    BEGIN
+                        SELECT RAISE(ABORT, 'simulated claim failure');
+                    END
+                    """
+                )
+                conn.commit()
+            finally:
+                conn.close()
+
+            with self.assertRaisesRegex(
+                sqlite3.IntegrityError, "simulated claim failure"
+            ):
+                notification_outbox.claim_due_notifications(
+                    db_path, now, limit=2, lease_seconds=60
+                )
+
+            conn = sqlite3.connect(str(db_path))
+            try:
+                rows = conn.execute(
+                    """
+                    SELECT status, attempts, lease_token, lease_until
+                    FROM notification_outbox
+                    ORDER BY id
+                    """
+                ).fetchall()
+            finally:
+                conn.close()
+
+            self.assertEqual(
+                rows,
+                [
+                    ("pending", 0, None, None),
+                    ("pending", 1, None, None),
+                ],
+            )
+
+'''
+
+if source.count(needle) != 1:
+    raise SystemExit("挿入位置が一意ではありません。変更していません。")
+
+backup = Path("/var/tmp/test_notification_outbox.py.before_claim_rollback")
+if backup.exists():
+    raise SystemExit(f"バックアップが既に存在します: {backup}")
+
+shutil.copy2(path, backup)
+path.write_text(source.replace(needle, addition + needle, 1))
+
+compile(path.read_text(), str(path), "exec")
+print("CLAIM_ROLLBACK_TEST_ADDED")
+print(f"Backup: {backup}")
+PY

@@ -1,0 +1,1 @@
+$converted = ssh-keygen -i -m RFC4716 -f "$env:USERPROFILE\.ssh\rsa_public"; if ($LASTEXITCODE -eq 0) { [System.IO.File]::WriteAllText("$env:USERPROFILE\.ssh\rsa_public_openssh", $converted + [Environment]::NewLine, [System.Text.Encoding]::ASCII); ssh-keygen -lf "$env:USERPROFILE\.ssh\rsa_public_openssh" }

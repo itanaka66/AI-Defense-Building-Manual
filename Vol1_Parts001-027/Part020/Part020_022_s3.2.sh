@@ -1,0 +1,1 @@
+cd /opt/ai-defense-manager && mkdir -p /root/ai-defense-backup-privacy-sqlite-20261121 && cp -a app/services/ai_analysis.py app/services/analysis_history.py /root/ai-defense-backup-privacy-sqlite-20261121/ && sha256sum app/services/ai_analysis.py app/services/analysis_history.py

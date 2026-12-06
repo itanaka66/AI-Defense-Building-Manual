@@ -1,0 +1,11 @@
+echo "===== SENDER MAP FILES ====="
+ls -l /etc/postfix/sender_login /etc/postfix/sender_login.db
+
+echo
+echo "===== MAP LOOKUP ====="
+postmap -q noreply@easywrider.com hash:/etc/postfix/sender_login
+postmap -q app-sender@easywrider.com hash:/etc/postfix/sender_login
+
+echo
+echo "===== POSTFIX SERVICE STATUS ====="
+systemctl is-active postfix

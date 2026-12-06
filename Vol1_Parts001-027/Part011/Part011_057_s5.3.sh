@@ -1,0 +1,1 @@
+runuser -u ai-defense -- /opt/ai-defense-manager/venv/bin/python -c "import sys; sys.path.insert(0, '/opt/ai-defense-manager'); from app.main import app; from app.core.config import settings; print('APP_CONFIG_INTEGRATION_OK'); print('TITLE:', app.title); print('VERSION:', app.version); print('OLLAMA:', settings.ollama_base_url)"

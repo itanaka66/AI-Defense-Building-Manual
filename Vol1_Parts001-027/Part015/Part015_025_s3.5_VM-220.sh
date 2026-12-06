@@ -1,0 +1,1 @@
+chown root:ai-defense-transfer /etc/ssh/authorized_keys/ai-defense-transfer && chmod 640 /etc/ssh/authorized_keys/ai-defense-transfer && stat -c '%A %U:%G %n' /etc/ssh/authorized_keys/ai-defense-transfer

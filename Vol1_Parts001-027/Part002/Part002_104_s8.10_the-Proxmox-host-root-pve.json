@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-11-18T07:39:03.945+0000",
+  "rule_id": "100106",
+  "level": 12,
+  "srcip": "127.0.0.1",
+  "agent": "postgresql",
+  "description": "PostgreSQL: 5 authentication failures from the same source IP within 60 seconds."
+}

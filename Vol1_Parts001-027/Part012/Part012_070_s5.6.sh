@@ -1,0 +1,1 @@
+grep -nE '^[[:space:]]*(plugins\.security\.ssl\.http\.clientauth_mode|plugins\.security\.authcz\.admin_dn|plugins\.security\.ssl\.transport\.enforce_hostname_verification)[[:space:]]*:' /etc/wazuh-indexer/opensearch.yml

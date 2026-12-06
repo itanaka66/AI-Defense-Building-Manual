@@ -1,0 +1,28 @@
+sudo -u wazuh-collector /usr/bin/python3 - <<'PY'
+import importlib.util
+
+path = "/tmp/wazuh-collector-rotation-test.py"
+
+spec = importlib.util.spec_from_file_location(
+    "collector_rotation_test",
+    path,
+)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+try:
+    result = module.find_inode_file(-1)
+except PermissionError:
+    print("PASS: real directory traversal denied safely")
+except OSError as error:
+    print("PASS: filesystem error propagated:", type(error).__name__)
+else:
+    raise AssertionError(
+        f"Expected traversal denial, got result={result!r}"
+    )
+PY
+
+echo
+echo "=== PRODUCTION SERVICE STATUS ==="
+systemctl show wazuh-collector \
+  -p ActiveState -p SubState -p MainPID -p NRestarts

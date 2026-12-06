@@ -1,0 +1,1 @@
+/usr/share/wazuh-indexer/jdk/bin/javap -classpath '/usr/share/wazuh-indexer/lib/*:/usr/share/wazuh-indexer/plugins/opensearch-security/*' -p -c org.opensearch.security.compliance.ComplianceConfig | grep -n -B 5 -A 14 -E 'writeHistoryEnabledForIndex|readHistoryEnabledForIndex|write_watched_indices|read_watched_fields'

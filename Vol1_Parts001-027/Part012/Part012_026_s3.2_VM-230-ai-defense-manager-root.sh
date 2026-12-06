@@ -1,0 +1,1 @@
+runuser -u ai-defense -- /opt/ai-defense-manager/venv/bin/python -B -c 'import sys,json; sys.path.insert(0,"/opt/ai-defense-manager"); from app.schemas.analysis_proposal import AIAnalysisProposal; s=AIAnalysisProposal.model_json_schema(); print(json.dumps(s,ensure_ascii=False,indent=2))'

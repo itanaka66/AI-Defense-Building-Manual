@@ -1,0 +1,1 @@
+openssl verify -CAfile /etc/credstore/ai-defense-relay-ca -verify_ip 192.168.0.220 -purpose sslserver /etc/credstore/ai-defense-relay-server-cert && test "$(openssl x509 -in /etc/credstore/ai-defense-relay-server-cert -pubkey -noout | openssl sha256)" = "$(openssl pkey -in /etc/credstore/ai-defense-relay-server-key -pubout | openssl sha256)" && echo "RELAY_TLS_CREDENTIALS_VALID"

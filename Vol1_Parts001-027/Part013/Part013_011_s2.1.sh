@@ -1,0 +1,1 @@
+backup_dir="/root/wazuh-security-backup-$(date +%Y%m%d-%H%M%S)" && install -d -m 700 "$backup_dir" && cp -a /etc/wazuh-indexer/opensearch-security/{roles.yml,roles_mapping.yml,internal_users.yml} "$backup_dir/" && chmod 600 "$backup_dir"/* && echo "BACKUP_OK: $backup_dir"

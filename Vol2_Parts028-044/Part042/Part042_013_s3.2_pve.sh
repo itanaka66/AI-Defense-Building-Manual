@@ -1,0 +1,38 @@
+echo "===== TRUENAS BACKUP DATASET HIERARCHY ====="
+curl -k -sS \
+  --connect-timeout 5 \
+  --max-time 30 \
+  --user root \
+  -o /tmp/truenas-datasets.json \
+  -w 'HTTP_STATUS=%{http_code}\n' \
+  https://192.168.0.254/api/v2.0/pool/dataset
+
+echo
+echo "===== BACKUP DATASET AND CHILD DATASETS ====="
+if jq -e 'type == "array"' /tmp/truenas-datasets.json >/dev/null 2>&1; then
+  jq '
+    [
+      .[]
+      | select(
+          .name == "backup"
+          or (.name | startswith("backup/"))
+        )
+      | {
+          name,
+          mountpoint,
+          type,
+          encrypted,
+          used,
+          available,
+          acltype
+        }
+    ]
+    | sort_by(.name)
+  ' /tmp/truenas-datasets.json
+else
+  echo "UNEXPECTED_RESPONSE"
+  head -c 2000 /tmp/truenas-datasets.json
+  echo
+fi
+
+rm -f /tmp/truenas-datasets.json

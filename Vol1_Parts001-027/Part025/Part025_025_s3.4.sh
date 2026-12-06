@@ -1,0 +1,1 @@
+/usr/share/wazuh-indexer/jdk/bin/javap -classpath '/usr/share/wazuh-indexer/lib/*:/usr/share/wazuh-indexer/plugins/opensearch-security/*' -p -c org.opensearch.security.compliance.ComplianceConfig | sed -n '616,705p'

@@ -1,0 +1,1 @@
+curl -sS --max-time 60 http://192.168.0.180:11434/api/chat -H 'Content-Type: application/json' -d '{"model":"qwen3:8b","stream":false,"think":false,"format":"json","messages":[{"role":"user","content":"Return exactly this JSON object: {\"status\":\"ok\"}"}],"options":{"num_predict":128},"keep_alive":"5m"}'

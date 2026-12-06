@@ -1,0 +1,1 @@
+cd /opt/ai-defense-manager && ./venv/bin/python -m py_compile app/schemas/wazuh.py && ./venv/bin/python -c 'from app.schemas.wazuh import WazuhAnalysisRequest; r=WazuhAnalysisRequest(); print(r.model_dump()); print("WAZUH_ANALYSIS_SCHEMA_OK")'

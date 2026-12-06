@@ -1,0 +1,1 @@
+sshd -T -C user=ai-defense-transfer,host=192.168.0.33,addr=192.168.0.33 | grep -E '^(chrootdirectory|forcecommand|authorizedkeysfile|authenticationmethods|pubkeyauthentication|passwordauthentication|kbdinteractiveauthentication|permittty|allowtcpforwarding|allowagentforwarding|x11forwarding|permittunnel|permituserrc) '

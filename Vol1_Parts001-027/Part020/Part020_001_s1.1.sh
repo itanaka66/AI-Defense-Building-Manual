@@ -1,0 +1,1 @@
+curl -fsS http://127.0.0.1:8000/openapi.json | python3 -c 'import json,sys; d=json.load(sys.stdin); p=d["paths"]["/api/v1/wazuh/analyze"]["post"]; print(json.dumps({"summary":p.get("summary"),"requestBody":p.get("requestBody"),"responses":p.get("responses")},ensure_ascii=False,indent=2))'

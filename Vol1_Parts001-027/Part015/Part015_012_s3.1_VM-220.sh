@@ -1,0 +1,1 @@
+grep -nE '^[[:space:]]*(Include|Subsystem|Match|AuthorizedKeysFile|ChrootDirectory|ForceCommand|PubkeyAuthentication|PasswordAuthentication)' /etc/ssh/sshd_config /etc/ssh/sshd_config.d/*.conf 2>/dev/null

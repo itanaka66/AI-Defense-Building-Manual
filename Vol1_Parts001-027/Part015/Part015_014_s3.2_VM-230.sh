@@ -1,0 +1,1 @@
+test ! -e /root/.ssh/ai-defense-transfer && test ! -e /root/.ssh/ai-defense-transfer.pub && ssh-keygen -q -t ed25519 -N '' -C 'ai-defense-transfer-vm230' -f /root/.ssh/ai-defense-transfer && chmod 600 /root/.ssh/ai-defense-transfer && chmod 644 /root/.ssh/ai-defense-transfer.pub && echo "DEDICATED_TRANSFER_KEY_CREATED"

@@ -1,0 +1,10 @@
+f=$(runuser -u wazuh -- mktemp /var/ossec/logs/alerts/2026/Nov/.acl-inherit-test.XXXXXX)
+echo "TEST_FILE=$f"
+chmod 640 "$f"
+echo "===== ACL ====="
+getfacl -p "$f"
+echo "===== READ TEST ====="
+runuser -u wazuh-collector -- test -r "$f"
+echo "COLLECTOR_READ_TEST_EXIT=$?"
+rm -f "$f"
+echo "TEST_FILE_REMOVED"

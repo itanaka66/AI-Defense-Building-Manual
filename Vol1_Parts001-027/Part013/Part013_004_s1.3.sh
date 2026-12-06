@@ -1,0 +1,1 @@
+python3 -c 'import yaml; d=yaml.safe_load(open("/etc/wazuh-indexer/opensearch-security/roles_mapping.yml")); [(print("\n### "+k),print(yaml.safe_dump({x:v.get(x) for x in ("reserved","backend_roles","hosts","users") if x in v},sort_keys=False,allow_unicode=True))) for k,v in d.items() if isinstance(v,dict)]'

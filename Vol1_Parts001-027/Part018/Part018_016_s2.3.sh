@@ -1,0 +1,1 @@
+cd /opt/ai-defense-manager && ./venv/bin/python -m py_compile app/services/analysis_history.py && grep -nE '^(import|from contextlib|def _connection|def initialize_database|def save_analysis)|with _connection' app/services/analysis_history.py

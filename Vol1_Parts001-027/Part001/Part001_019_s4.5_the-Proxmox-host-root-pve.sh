@@ -1,0 +1,15 @@
+qm create 220 \
+  --name security-core \
+  --machine q35 \
+  --bios ovmf \
+  --ostype l26 \
+  --cpu host \
+  --sockets 1 \
+  --cores 8 \
+  --memory 16384 \
+  --balloon 0 \
+  --scsihw virtio-scsi-single \
+  --net0 virtio,bridge=vmbr0 \
+  --net1 virtio,bridge=vmbr1 \
+  --agent enabled=1 \
+  --onboot 1

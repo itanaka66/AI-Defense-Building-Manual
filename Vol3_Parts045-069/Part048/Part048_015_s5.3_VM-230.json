@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-11-23T04:00:00+09:00",
+  "rule.id": "100103",
+  "rule.level": 7,
+  "rule.groups": ["postgresql", "error"],
+  "rule.description": "PostgreSQL ERROR event detected",
+  "decoder.name": "json",
+  "agent.id": "001"
+}

@@ -1,0 +1,12 @@
+{
+  "proposal": {},
+  "correlation": {
+    "clusters": [],
+    "uncorrelated_event_ids": []
+  },
+  "policy_decision": {
+    "allowed": false,
+    "reason": "IP blocking requires high or critical severity",
+    "action_proposal": null
+  }
+}

@@ -1,0 +1,1 @@
+chown root:root /etc/ssh/sshd_config.d/00-local-hardening.conf && chmod 600 /etc/ssh/sshd_config.d/00-local-hardening.conf && stat -c 'Owner=%U:%G Mode=%a' /etc/ssh/sshd_config.d/00-local-hardening.conf && sshd -t && echo "SSHD_CONFIG_SYNTAX_OK"

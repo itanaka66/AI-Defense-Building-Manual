@@ -1,0 +1,1 @@
+runuser -u ai-defense -- /opt/ai-defense-manager/venv/bin/python -c "from pathlib import Path; p=Path('/opt/ai-defense-manager/app/schemas/security_event.py'); compile(p.read_text(), str(p), 'exec'); print('SYNTAX_OK')"

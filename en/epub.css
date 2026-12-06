@@ -1,8 +1,0 @@
-body { font-family: serif; line-height: 1.7; }
-h1, h2, h3 { font-family: sans-serif; color: #1F3A5F; }
-pre { background: #F4F4F4; border: 1px solid #BBB; padding: 0.5em; font-size: 0.8em; white-space: pre-wrap; word-break: break-all; }
-code { font-family: monospace; }
-table { border-collapse: collapse; width: 100%; font-size: 0.85em; margin: 0.5em 0; }
-th, td { border: 1px solid #999; padding: 0.25em 0.4em; vertical-align: top; }
-th { background: #E3E8EF; }
-blockquote { background: #FFF7E0; border-left: 4px solid #E0A800; margin: 0.8em 0; padding: 0.4em 0.8em; }

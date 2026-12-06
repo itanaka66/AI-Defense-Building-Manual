@@ -1,0 +1,1 @@
+python3 -c 'from pathlib import Path; import os,re; p=Path("/root/ai-defense-reader.new.hash"); s=p.read_text().strip(); print("FILE_EXISTS:",p.is_file()); print("MODE:",oct(p.stat().st_mode & 0o777)); print("BCRYPT_VALID:",bool(re.fullmatch(r"\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}",s)))'

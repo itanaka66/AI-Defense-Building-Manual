@@ -1,0 +1,1 @@
+systemctl status wazuh-agent --no-pager

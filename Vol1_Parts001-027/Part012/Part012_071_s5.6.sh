@@ -1,0 +1,1 @@
+grep -nE '^[[:space:]]*plugins\.security\.(authcz\.rest\.impersonation|allow_default_init_securityindex|audit\.type|disabled|allow_unsafe_democertificates)[[:space:]]*:' /etc/wazuh-indexer/opensearch.yml

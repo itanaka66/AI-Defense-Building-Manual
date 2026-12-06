@@ -1,0 +1,1 @@
+stat -c '%A %U:%G %s bytes %n' /etc/ai-defense-manager/credentials/relay-ca.crt /etc/ai-defense-manager/credentials/relay-api.token && runuser -u ai-defense -- test -r /etc/ai-defense-manager/credentials/relay-ca.crt && runuser -u ai-defense -- test -r /etc/ai-defense-manager/credentials/relay-api.token && echo CREDENTIAL_ACCESS_OK

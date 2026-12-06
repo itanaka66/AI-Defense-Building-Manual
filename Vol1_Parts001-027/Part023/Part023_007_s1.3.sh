@@ -1,0 +1,1 @@
+journalctl -u wazuh-indexer --since "2026-11-17" --no-pager | grep -Ei 'audit|compliance|securityanalytics|internalusers|rolesmapping|roles' | tail -80 | sed -E 's/(password|token|authorization)([=: ]+)[^ ,"]+/\1\2[REDACTED]/Ig'

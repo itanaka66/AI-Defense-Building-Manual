@@ -1,0 +1,1 @@
+python3 -c 'from pathlib import Path; p=Path("/root/ai-defense-reader.hash.transcript"); s=p.read_text(errors="replace"); print("PASSWORD_INPUT_PRESENT" if any(x in s.lower() for x in ("password", "enter password", "re-enter")) else "NO_PASSWORD_PROMPT_MARKER"); print("LINE_COUNT:", len(s.splitlines()))'

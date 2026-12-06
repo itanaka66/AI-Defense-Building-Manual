@@ -1,0 +1,1 @@
+install -o root -g root -m 600 /etc/ai-defense-relay/server.crt /etc/credstore/ai-defense-relay-server-cert && install -o root -g root -m 600 /etc/wazuh-indexer/certs/root-ca.pem /etc/credstore/ai-defense-indexer-ca && echo "TLS_CERTIFICATE_CREDENTIALS_PREPARED"
