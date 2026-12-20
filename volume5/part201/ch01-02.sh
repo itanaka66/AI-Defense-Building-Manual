@@ -1,0 +1,6 @@
+# AI Autonomous Cyber Defense System Build Manual
+# Volume 5, Part 201 — Chapter 1: Creating the Command
+# Run on: VM 230
+# Script 2 of chapter 1 in this part
+
+cd /opt/ai-defense-manager && python3 -c 'from pathlib import Path; import ast; p=Path("app/cli/firewall_claim_transport.py"); s=p.read_text(); old="        or reconciliation.get(\"unknown\", 0) > 0\n        or reconciliation.get(\"failed\", 0) > 0\n"; new="        or reconciliation.get(\"unknown\", 0) > 0\n        or reconciliation.get(\"failed\", 0) > 0\n        or reconciliation.get(\"expired\", 0) > 0\n"; assert s.count(old)==1, "Reconciliation failure block mismatch"; s=s.replace(old,new); old2="    result = {\"status\": \"partial_failure\" if reconciliation_failed or sending_failed else \"ok\", \"reconciliation\": reconciliation, \"sending\": sending}\n"; new2="    result = {\n        \"status\": \"partial_failure\" if reconciliation_failed or sending_failed else \"ok\",\n        \"reconciliation\": reconciliation,\n        \"sending\": sending,\n    }\n"; assert s.count(old2)==1, "Result block mismatch"; s=s.replace(old2,new2); ast.parse(s); tmp=p.with_suffix(".py.candidate"); tmp.write_text(s); ast.parse(tmp.read_text()); tmp.replace(p); print("EXPIRED_FAIL_CLOSED_ADDED"); print("AST_PARSE_PASS")'

@@ -1,1 +1,0 @@
-lsblk -d -o NAME,ROTA,SIZE,MODEL,TRAN

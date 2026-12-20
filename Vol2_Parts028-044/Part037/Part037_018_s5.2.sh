@@ -1,1 +1,0 @@
-pct help restore

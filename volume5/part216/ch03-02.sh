@@ -1,0 +1,6 @@
+# AI Autonomous Cyber Defense System Build Manual
+# Volume 5, Part 216 — Chapter 3: Checking with Synthetic JSON
+# Run on: LXC401
+# Script 2 of chapter 3 in this part
+
+python3 -c 'import sys; sys.path.insert(0,"/usr/local/libexec/firewall-executor-test"); import firewall_nftables as f; items=[{"metainfo":{"version":"test"}},{"set":{"family":"inet","table":"filter","name":"dynamic_block_v4","type":"ipv4_addr","handle":5,"flags":["timeout"],"timeout":900,"elem":[{"elem":{"val":"8.8.8.8","expires":240}}]}},{"chain":{"family":"inet","table":"filter","name":"input"}},{"rule":{"family":"inet","table":"filter","chain":"input","handle":900,"comment":"ai-defense-dynamic-block","expr":[{"match":{"op":"in","left":{"payload":{"protocol":"ip","field":"saddr"}},"right":"@dynamic_block_v4"}},{"drop":None}]}},{"rule":{"family":"inet","table":"filter","chain":"input","handle":10,"expr":[{"match":{"op":"in","left":{"ct":{"key":"state"}},"right":["established","related"]}},{"accept":None}]}}]; s=f._inspect_snapshot_set(items,"8.8.8.8"); c=f._inspect_snapshot_chain(items); assert s["membership"] is True and s["remaining_seconds"] == 240; assert c["rule_present"] is True and c["rule_handle"] == 900 and c["rule_position"] == 3 and c["established_position"] == 4; print("SYNTHETIC_INSTALLED_PASS"); print("SET:",s); print("CHAIN:",c)'

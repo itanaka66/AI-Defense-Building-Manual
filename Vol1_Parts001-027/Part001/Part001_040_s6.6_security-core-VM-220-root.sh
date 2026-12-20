@@ -1,3 +1,0 @@
-pvs
-vgs
-lvs

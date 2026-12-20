@@ -1,0 +1,7 @@
+# AI Autonomous Cyber Defense System Build Manual
+# Volume 5, Part 168 — Chapter 2: Taking Before Sending
+# Section: 2.3 Registering Only from unknown
+# Run on: VM 230
+# Script 6 of chapter 2 in this part
+
+cd /opt/ai-defense-manager && ./venv/bin/python -c 'from pathlib import Path; p=Path("tests/test_firewall_authorization_outbox_state.py"); s=p.read_text(); old="""        self.conn.execute("BEGIN IMMEDIATE")\n        result = mark_authorization_registered(\n"""; new="""        self.conn.execute("BEGIN IMMEDIATE")\n        claim_pending_authorization(self.conn, operation_id=self.operation_id, request_digest="b" * 64)\n        result = mark_authorization_registered(\n"""; assert s.count(old)==1; s=s.replace(old,new); old="""        self.conn.execute("BEGIN IMMEDIATE")\n        first = mark_authorization_registered(\n"""; new="""        self.conn.execute("BEGIN IMMEDIATE")\n        claim_pending_authorization(self.conn, operation_id=self.operation_id, request_digest="b" * 64)\n        first = mark_authorization_registered(\n"""; assert s.count(old)==1; s=s.replace(old,new); old="""        self.conn.execute("BEGIN IMMEDIATE")\n        mark_authorization_registered(\n"""; new="""        self.conn.execute("BEGIN IMMEDIATE")\n        claim_pending_authorization(self.conn, operation_id=self.operation_id, request_digest="b" * 64)\n        mark_authorization_registered(\n"""; assert s.count(old)==1; p.write_text(s.replace(old,new)); print("UPDATED: registration success-path tests now claim pending records first")'

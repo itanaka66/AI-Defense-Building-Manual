@@ -1,0 +1,6 @@
+# AI Autonomous Cyber Defense System Build Manual
+# Volume 5, Part 203 — Chapter 3: Checking That the Code Loads Under the Restrictions
+# Run on: VM 230
+# Script 3 of chapter 3 in this part
+
+systemd-run --quiet --wait --pipe --collect --unit=ai-defense-hardening-probe -p Type=oneshot -p User=ai-defense -p Group=ai-defense -p WorkingDirectory=/opt/ai-defense-manager -p NoNewPrivileges=yes -p PrivateTmp=yes -p PrivateDevices=yes -p ProtectSystem=strict -p ProtectHome=yes -p ProtectKernelTunables=yes -p ProtectKernelModules=yes -p ProtectControlGroups=yes -p CapabilityBoundingSet= -p RestrictAddressFamilies='AF_UNIX AF_INET AF_INET6' -p ReadWritePaths='/opt/ai-defense-manager/data /run/lock' -p ProtectClock=yes -p ProtectKernelLogs=yes -p ProtectHostname=yes -p ProtectProc=invisible -p ProcSubset=pid -p RestrictRealtime=yes -p SystemCallArchitectures=native /opt/ai-defense-manager/venv/bin/python -c 'import sqlite3; import app.cli.firewall_authorization_transport; import app.cli.firewall_claim_transport; c=sqlite3.connect("file:/opt/ai-defense-manager/data/ai-defense.db?mode=ro",uri=True,timeout=5); print("authorization_import: PASS"); print("claim_import: PASS"); print("integrity_check:",c.execute("PRAGMA integrity_check").fetchone()[0]); print("table_count:",c.execute("SELECT count(*) FROM sqlite_master WHERE type=\"table\"").fetchone()[0]); c.close()'

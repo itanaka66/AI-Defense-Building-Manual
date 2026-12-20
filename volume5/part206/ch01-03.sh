@@ -1,0 +1,6 @@
+# AI Autonomous Cyber Defense System Build Manual
+# Volume 5, Part 206 — Chapter 1: Request Format and Expiry
+# Run on: LXC401
+# Script 3 of chapter 1 in this part
+
+python3 -c 'import sqlite3,time; p="/var/lib/firewall-executor-test/data/state.db"; c=sqlite3.connect(p); c.execute("PRAGMA foreign_keys=ON"); now=int(time.time()); op="44444444-4444-4444-8444-444444444444"; digest="c"*64; c.execute("BEGIN IMMEDIATE"); c.execute("INSERT INTO operations(operation_id,ip,created_at,expires_at,status,approval_id,audit_id,request_digest,authorization_jti) VALUES(?,?,?,?,?,?,?,?,?)",(op,"8.8.8.8",now,now+3600,"authorized","test-approval-002","test-audit-002",digest,"e"*64)); c.execute("INSERT INTO audit_events(operation_id,event_type,event_at,actor,details_json) VALUES(?,?,?,?,?)",(op,"authorization_registered",now,"isolated-test-setup","{\"source\":\"synthetic_test_record\"}")); c.commit(); print(dict(zip(("operation_id","created_at","expires_at","status","request_digest"),c.execute("SELECT operation_id,created_at,expires_at,status,request_digest FROM operations WHERE operation_id=?",(op,)).fetchone()))); print("integrity:",c.execute("PRAGMA integrity_check").fetchone()[0]); print("foreign_keys:",c.execute("PRAGMA foreign_key_check").fetchall()); c.close()'

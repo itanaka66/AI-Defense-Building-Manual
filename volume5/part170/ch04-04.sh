@@ -1,0 +1,6 @@
+# AI Autonomous Cyber Defense System Build Manual
+# Volume 5, Part 170 — Chapter 4: Validating Input Before SSH
+# Run on: VM 230
+# Script 4 of chapter 4 in this part
+
+cd /opt/ai-defense-manager && ./venv/bin/python -m unittest discover -s tests -v

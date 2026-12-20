@@ -1,0 +1,6 @@
+# AI Autonomous Cyber Defense System Build Manual
+# Volume 5, Part 213 — Chapter 3: Validating the Set Definition
+# Run on: LXC401
+# Script 2 of chapter 3 in this part
+
+python3 -c 'from pathlib import Path; p=Path("/usr/local/libexec/firewall-executor-test/firewall_nftables.py"); s=p.read_text(); a="    if len(sets) > 1:\n        raise FirewallError(\"nft_installation_ambiguous\")\n"; b=a+"\n    if sets:\n        entry = sets[0]\n        expected_keys = {\"family\", \"table\", \"name\", \"type\", \"handle\", \"flags\", \"timeout\"}\n        if set(entry) != expected_keys:\n            raise FirewallError(\"nft_dynamic_set_invalid\")\n        if entry.get(\"type\") != \"ipv4_addr\":\n            raise FirewallError(\"nft_dynamic_set_invalid\")\n        if entry.get(\"flags\") != [\"timeout\"]:\n            raise FirewallError(\"nft_dynamic_set_invalid\")\n        if type(entry.get(\"timeout\")) is not int or entry[\"timeout\"] != MAX_TTL:\n            raise FirewallError(\"nft_dynamic_set_invalid\")\n        if type(entry.get(\"handle\")) is not int or entry[\"handle\"] <= 0:\n            raise FirewallError(\"nft_dynamic_set_invalid\")\n"; assert s.count(a)==1, "anchor_count_mismatch"; t=s.replace(a,b,1); compile(t,str(p),"exec"); p.write_text(t); print("SOURCE_UPDATED: true"); print("AST_COMPILE: PASS")'

@@ -1,0 +1,8 @@
+# AI Autonomous Cyber Defense System Build Manual
+# Volume 1, Part 4 — Chapter 8: Overall Verification of the Test Version
+# Section: 8.4 Managing the State File
+# Run on: security-core VM 220 (root)
+# Script 8 of chapter 8 in this part
+
+sed -n '244,370p' \
+  /tmp/wazuh-collector-hardening-test.py

@@ -1,0 +1,7 @@
+# AI Autonomous Cyber Defense System Build Manual
+# Volume 1, Part 10 — Chapter 1: Creating the AI Defense Manager (VM 230)
+# Section: 1.2 Creating and Starting the VM
+# Run on: Proxmox host pve (root)
+# Script 9 of chapter 1 in this part
+
+qm status 230

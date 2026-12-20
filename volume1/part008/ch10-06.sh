@@ -1,0 +1,8 @@
+# AI Autonomous Cyber Defense System Build Manual
+# Volume 1, Part 8 — Chapter 10: Adding Monitoring of Grafana (LXC 105) Itself
+# Section: 10.3 Adding and Applying the Job
+# Run on: LXC 103 lxc-prometheus (root)
+# Script 6 of chapter 10 in this part
+
+echo "=== PROMETHEUS CONFIG VALIDATION ==="
+promtool check config /etc/prometheus/prometheus.yml

@@ -1,1 +1,0 @@
-id ai-defense && stat -c '%A %U:%G %n' /opt/ai-defense-manager /opt/ai-defense-manager/app /opt/ai-defense-manager/venv /opt/ai-defense-manager/data /opt/ai-defense-manager/logs /etc/ai-defense-manager/credentials

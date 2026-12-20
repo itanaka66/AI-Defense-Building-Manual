@@ -1,1 +1,0 @@
-qm status 230

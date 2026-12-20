@@ -1,0 +1,7 @@
+# AI Autonomous Cyber Defense System Build Manual
+# Volume 5, Part 205 — Chapter 3: The Test-Only Executor and DB
+# Section: 3.1 Copying the Executor and DB Module
+# Run on: LXC401
+# Script 1 of chapter 3 in this part
+
+/usr/bin/python3 -c 'import ast, os; from pathlib import Path; src=Path("/usr/local/libexec"); dst=src/"firewall-executor-test"; names=("firewall-executor","firewall_authorization_db.py","firewall_authorization.py"); db=(src/"firewall_authorization_db.py").read_text(); lines=db.splitlines(); hits=[i for i,line in enumerate(lines) if line.startswith("DB_PATH = ")]; assert len(hits)==1, "DB_PATH definition count mismatch"; lines[hits[0]]="DB_PATH = \"/var/lib/firewall-executor-test/data/state.db\""; updated="\n".join(lines)+"\n"; ast.parse(updated); [(dst/("firewall-executor-test" if name=="firewall-executor" else name)).write_bytes((src/name).read_bytes()) for name in names]; (dst/"firewall_authorization_db.py").write_text(updated); [(dst/name).chmod(mode) for name,mode in (("firewall-executor-test",0o755),("firewall_authorization_db.py",0o600),("firewall_authorization.py",0o600))]; [ast.parse((dst/name).read_text()) for name in ("firewall_authorization_db.py","firewall_authorization.py")]; print("TEST_COPY_CREATED"); [print((dst/("firewall-executor-test" if name=="firewall-executor" else name)).stat().st_mode & 0o777, (dst/("firewall-executor-test" if name=="firewall-executor" else name))) for name in names]; print("TEST_DB_PATH:", [line for line in updated.splitlines() if line.startswith("DB_PATH = ")][0])'

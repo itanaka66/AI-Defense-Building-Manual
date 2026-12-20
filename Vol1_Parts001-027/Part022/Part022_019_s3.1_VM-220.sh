@@ -1,1 +1,0 @@
-grep -nE 'authc:|authentication_backend|http_authenticator|type:|order:|http_enabled|transport_enabled|roles_key|userbase|usersearch|username_attribute|backend' /etc/wazuh-indexer/opensearch-security/config.yml

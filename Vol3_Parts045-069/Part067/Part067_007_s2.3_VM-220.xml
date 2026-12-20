@@ -1,7 +1,0 @@
-<group name="local,syslog,sshd,">
-    ...
-</group>
-
-<group name="local,postgresql,">
-    ...
-</group>

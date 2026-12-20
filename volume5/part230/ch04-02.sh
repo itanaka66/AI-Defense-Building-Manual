@@ -1,0 +1,6 @@
+# AI Autonomous Cyber Defense System Build Manual
+# Volume 5, Part 230 — Chapter 4: Checking with the Production Key Pair
+# Run on: VM 230
+# Script 2 of chapter 4 in this part
+
+sudo -u ai-defense /opt/ai-defense-manager/venv/bin/python3 -c 'import base64,hashlib,json,time,uuid; from app.services.firewall_authorization_signer import _load_private_key,_canonical_json,DOMAIN,ISSUER,AUDIENCE; from app.services.firewall_authorization_transport import _verify_token_record; now=int(time.time()); payload={"version":1,"issuer":ISSUER,"audience":AUDIENCE,"operation_id":str(uuid.uuid4()),"jti":"a"*64,"approval_id":"offline-test-approval","audit_id":"offline-test-audit","ip":"8.8.8.8","ttl":60,"issued_at":now,"token_expires_at":now+60,"block_expires_at":now+60}; canonical=_canonical_json(payload); signature=_load_private_key().sign(DOMAIN+canonical); token=json.dumps({"payload":payload,"signature":base64.b64encode(signature).decode("ascii")},sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False); result=_verify_token_record(token,operation_id=payload["operation_id"],request_digest=hashlib.sha256(canonical).hexdigest(),expected_jti=payload["jti"]); assert result==payload; print("OFFLINE_AUTHORIZATION_SIGN_VERIFY=PASS"); print("DB_WRITE=NO; NETWORK_SEND=NO; FIREWALL_ACTION=NO")'

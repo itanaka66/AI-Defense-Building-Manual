@@ -1,0 +1,7 @@
+# AI Autonomous Cyber Defense System Build Manual
+# Volume 5, Part 174 — Chapter 2: Authorizations That Expired on LXC401
+# Section: 2.3 Adding Tests for the expired Response
+# Run on: VM 230
+# Script 6 of chapter 2 in this part
+
+cd /opt/ai-defense-manager && python3 -c 'from pathlib import Path; p=Path("tests/test_firewall_authorization_transport.py"); s=p.read_text(); old1="    def remote_response(self, expires_at=200):\n        return json.dumps({\n            \"ok\": True,\n            \"action\": \"lookup\",\n            \"operation_id\": OPERATION_ID,\n            \"status\": \"authorized\","; new1="    def remote_response(self, expires_at=200, status=\"authorized\"):\n        return json.dumps({\n            \"ok\": True,\n            \"action\": \"lookup\",\n            \"operation_id\": OPERATION_ID,\n            \"status\": status,"; old2="    def remote_response(self, expiry):\n        return json.dumps({\n            \"ok\": True,\n            \"action\": \"lookup\",\n            \"operation_id\": OPERATION_ID,\n            \"status\": \"authorized\","; new2="    def remote_response(self, expiry, status=\"authorized\"):\n        return json.dumps({\n            \"ok\": True,\n            \"action\": \"lookup\",\n            \"operation_id\": OPERATION_ID,\n            \"status\": status,"; assert s.count(old1)==1 and s.count(old2)==1, "Target mismatch; no changes made"; s=s.replace(old1,new1).replace(old2,new2); p.write_text(s); print("UPDATED_RESPONSE_HELPERS: 2")'

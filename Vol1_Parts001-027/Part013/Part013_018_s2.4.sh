@@ -1,1 +1,0 @@
-command -v script

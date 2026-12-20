@@ -1,0 +1,9 @@
+# AI Autonomous Cyber Defense System Build Manual
+# Volume 5, Part 201 — Chapter 3: Installing the systemd Units
+# Run on: VM 230
+# Script 1 of chapter 3 in this part
+
+python3 -c 'from pathlib import Path; units={"/etc/systemd/system/ai-defense-firewall-claim-transport.service":["[Unit]","Description=AI Defense Firewall Claim Outbox Transport","Wants=network-online.target","After=network-online.target","","[Service]","Type=oneshot","User=ai-defense","Group=ai-defense","WorkingDirectory=/opt/ai-defense-manager","ExecStart=/opt/ai-defense-manager/venv/bin/python -m app.cli.firewall_claim_transport --db-path /opt/ai-defense-manager/data/ai-defense.db --limit 1","TimeoutStartSec=50s","UMask=0077","NoNewPrivileges=yes","PrivateTmp=yes","PrivateDevices=yes","ProtectSystem=strict","ProtectHome=yes","ProtectKernelTunables=yes","ProtectKernelModules=yes","ProtectControlGroups=yes","LockPersonality=yes","MemoryDenyWriteExecute=yes","RestrictSUIDSGID=yes","CapabilityBoundingSet=","RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6","ReadWritePaths=/opt/ai-defense-manager/data /run/lock"],"/etc/systemd/system/ai-defense-firewall-claim-transport.timer":["[Unit]","Description=Schedule AI Defense Firewall Claim Outbox Transport","","[Timer]","OnBootSec=20s","OnUnitActiveSec=15s","AccuracySec=1s","Unit=ai-defense-firewall-claim-transport.service","","[Install]","WantedBy=timers.target"]}; paths=[Path(x) for x in units]; existing=[str(p) for p in paths if p.exists()]; assert not existing, "Refusing overwrite: "+", ".join(existing); created=[]; 
+for name, lines in units.items():
+ p=Path(name); data=chr(10).join(lines)+chr(10); tmp=p.with_name(p.name+".candidate"); tmp.write_text(data); assert tmp.read_text()==data; tmp.replace(p); created.append(str(p))
+print("CREATED",*created,sep="\n"); print("TIMER_NOT_ENABLED_OR_STARTED")'

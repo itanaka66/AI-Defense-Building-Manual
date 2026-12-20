@@ -1,1 +1,0 @@
-/usr/share/wazuh-indexer/jdk/bin/javap -classpath '/usr/share/wazuh-indexer/plugins/opensearch-security/opensearch-security-2.19.6.0.jar' -p -c -verbose org.opensearch.security.auditlog.impl.AbstractAuditLog | grep -n -B 12 -A 18 'COMPLIANCE_INTERNAL_CONFIG_WRITE'
